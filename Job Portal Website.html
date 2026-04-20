@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Portal</title>
+
+<style>
+:root{
+  --primary:#2563eb;
+  --light:#f3f4f6;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  background:var(--light);
+  padding:20px;
+}
+
+.container{
+  max-width:800px;
+  margin:auto;
+}
+
+/* Header */
+header{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+input{
+  width:70%;
+  padding:10px;
+  border:1px solid #ddd;
+  border-radius:5px;
+}
+
+button{
+  padding:10px;
+  background:var(--primary);
+  color:white;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+/* Job Card */
+.job{
+  background:white;
+  padding:15px;
+  margin-top:15px;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.job h3{
+  margin-bottom:5px;
+}
+
+.apply{
+  margin-top:10px;
+  background:var(--primary);
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <h2>Job Portal</h2>
+  <input type="text" id="search" placeholder="Search jobs..." onkeyup="searchJobs()">
+</header>
+
+<div id="jobs"></div>
+
+</div>
+
+<script>
+
+let jobData = [
+{title:"Frontend Developer", company:"Tech Corp"},
+{title:"Backend Developer", company:"Innovate Ltd"},
+{title:"Full Stack Developer", company:"CodeWorks"},
+{title:"UI/UX Designer", company:"Creative Studio"}
+];
+
+function render(data){
+
+const container=document.getElementById("jobs");
+container.innerHTML="";
+
+data.forEach(job=>{
+container.innerHTML += `
+<div class="job">
+<h3>${job.title}</h3>
+<p>${job.company}</p>
+<button class="apply">Apply</button>
+</div>
+`;
+});
+
+}
+
+function searchJobs(){
+
+const value=document.getElementById("search").value.toLowerCase();
+
+const filtered = jobData.filter(job =>
+job.title.toLowerCase().includes(value)
+);
+
+render(filtered);
+
+}
+
+render(jobData);
+
+</script>
+
+</body>
+</html>
